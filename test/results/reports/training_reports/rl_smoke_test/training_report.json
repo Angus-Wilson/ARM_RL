@@ -1,0 +1,771 @@
+{
+  "log_dir": "/home/hirobot/ARM_RL/test/results/runs/rl_smoke_test",
+  "config": {},
+  "extra_info": {},
+  "num_scalars": 29,
+  "scalar_tags": [
+    "Loss/entropy",
+    "Loss/learning_rate",
+    "Loss/surrogate",
+    "Loss/value",
+    "Perf/collection_time",
+    "Perf/learning_time",
+    "Perf/total_fps",
+    "Policy/mean_std",
+    "Train/mean_episode_length",
+    "Train/mean_episode_length/time",
+    "Train/mean_reward",
+    "Train/mean_reward/time",
+    "reward/carry_base",
+    "reward/carry_progress",
+    "reward/carry_shape",
+    "reward/penalty",
+    "reward/place",
+    "reward/reach",
+    "stage/carry_frac",
+    "stage/placed_frac",
+    "stage/reach_frac",
+    "task/cube_dropped_rate",
+    "task/cube_z_mean",
+    "task/dist_cube_to_goal",
+    "task/dist_cube_to_goal_grasped",
+    "task/dist_tcp_to_cube",
+    "task/grasp_rate",
+    "task/step_reward_mean",
+    "task/success_rate"
+  ],
+  "diagnosis": [
+    "episode 长度始终顶格 (~29)，没有提前成功结束——任务可能从未达成（够不到/抓不到）。",
+    "成功率末值 0.000，最高 0.000。",
+    "抓取率末值 0.000，最高 0.000。",
+    "阶段占比末值：搬运中 0.00 / 已放置 0.000。",
+    "奖励分解(末值均值): reach=0.006, carry_base=0.000, carry_progress=0.000, carry_shape=0.000, place=0.000, penalty=-0.005"
+  ],
+  "series": {
+    "task/dist_cube_to_goal": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        0.9917402863502502,
+        0.9917402863502502,
+        0.9917402863502502
+      ],
+      "stats": {
+        "n": 3,
+        "first": 0.9917402863502502,
+        "last": 0.9917402863502502,
+        "min": 0.9917402863502502,
+        "max": 0.9917402863502502,
+        "mean": 0.9917402863502502,
+        "head_quarter_mean": 0.9917402863502502,
+        "tail_quarter_mean": 0.9917402863502502,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": 1.541509449087153e-17,
+        "direction": "flat"
+      }
+    },
+    "stage/carry_frac": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "stats": {
+        "n": 3,
+        "first": 0.0,
+        "last": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "head_quarter_mean": 0.0,
+        "tail_quarter_mean": 0.0,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": 0.0,
+        "direction": "flat"
+      }
+    },
+    "reward/carry_base": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "stats": {
+        "n": 3,
+        "first": 0.0,
+        "last": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "head_quarter_mean": 0.0,
+        "tail_quarter_mean": 0.0,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": 0.0,
+        "direction": "flat"
+      }
+    },
+    "task/success_rate": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "stats": {
+        "n": 3,
+        "first": 0.0,
+        "last": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "head_quarter_mean": 0.0,
+        "tail_quarter_mean": 0.0,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": 0.0,
+        "direction": "flat"
+      }
+    },
+    "task/grasp_rate": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "stats": {
+        "n": 3,
+        "first": 0.0,
+        "last": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "head_quarter_mean": 0.0,
+        "tail_quarter_mean": 0.0,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": 0.0,
+        "direction": "flat"
+      }
+    },
+    "task/step_reward_mean": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        0.0006448668427765369,
+        0.0006448668427765369,
+        0.0006448668427765369
+      ],
+      "stats": {
+        "n": 3,
+        "first": 0.0006448668427765369,
+        "last": 0.0006448668427765369,
+        "min": 0.0006448668427765369,
+        "max": 0.0006448668427765369,
+        "mean": 0.0006448668427765369,
+        "head_quarter_mean": 0.0006448668427765369,
+        "tail_quarter_mean": 0.0006448668427765369,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": 8.539336106766594e-20,
+        "direction": "flat"
+      }
+    },
+    "stage/reach_frac": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "stats": {
+        "n": 3,
+        "first": 1.0,
+        "last": 1.0,
+        "min": 1.0,
+        "max": 1.0,
+        "mean": 1.0,
+        "head_quarter_mean": 1.0,
+        "tail_quarter_mean": 1.0,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": 1.0276789547548596e-16,
+        "direction": "flat"
+      }
+    },
+    "reward/carry_shape": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "stats": {
+        "n": 3,
+        "first": 0.0,
+        "last": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "head_quarter_mean": 0.0,
+        "tail_quarter_mean": 0.0,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": 0.0,
+        "direction": "flat"
+      }
+    },
+    "reward/place": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "stats": {
+        "n": 3,
+        "first": 0.0,
+        "last": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "head_quarter_mean": 0.0,
+        "tail_quarter_mean": 0.0,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": 0.0,
+        "direction": "flat"
+      }
+    },
+    "reward/reach": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        0.005691699683666229,
+        0.005691699683666229,
+        0.005691699683666229
+      ],
+      "stats": {
+        "n": 3,
+        "first": 0.005691699683666229,
+        "last": 0.005691699683666229,
+        "min": 0.005691699683666229,
+        "max": 0.005691699683666229,
+        "mean": 0.005691699683666229,
+        "head_quarter_mean": 0.005691699683666229,
+        "tail_quarter_mean": 0.005691699683666229,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": 1.128312407646135e-18,
+        "direction": "flat"
+      }
+    },
+    "reward/carry_progress": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "stats": {
+        "n": 3,
+        "first": 0.0,
+        "last": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "head_quarter_mean": 0.0,
+        "tail_quarter_mean": 0.0,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": 0.0,
+        "direction": "flat"
+      }
+    },
+    "reward/penalty": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        -0.005046832375228405,
+        -0.005046832375228405,
+        -0.005046832375228405
+      ],
+      "stats": {
+        "n": 3,
+        "first": -0.005046832375228405,
+        "last": -0.005046832375228405,
+        "min": -0.005046832375228405,
+        "max": -0.005046832375228405,
+        "mean": -0.005046832375228405,
+        "head_quarter_mean": -0.005046832375228405,
+        "tail_quarter_mean": -0.005046832375228405,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": -3.1499655347669287e-19,
+        "direction": "flat"
+      }
+    },
+    "task/dist_cube_to_goal_grasped": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "stats": {
+        "n": 3,
+        "first": 0.0,
+        "last": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "head_quarter_mean": 0.0,
+        "tail_quarter_mean": 0.0,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": 0.0,
+        "direction": "flat"
+      }
+    },
+    "task/cube_z_mean": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        0.9461559653282166,
+        0.9461559653282166,
+        0.9461559653282166
+      ],
+      "stats": {
+        "n": 3,
+        "first": 0.9461559653282166,
+        "last": 0.9461559653282166,
+        "min": 0.9461559653282166,
+        "max": 0.9461559653282166,
+        "mean": 0.9461559653282166,
+        "head_quarter_mean": 0.9461559653282166,
+        "tail_quarter_mean": 0.9461559653282166,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": 7.836173947378201e-17,
+        "direction": "flat"
+      }
+    },
+    "stage/placed_frac": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "stats": {
+        "n": 3,
+        "first": 0.0,
+        "last": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "head_quarter_mean": 0.0,
+        "tail_quarter_mean": 0.0,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": 0.0,
+        "direction": "flat"
+      }
+    },
+    "task/dist_tcp_to_cube": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        0.5728771090507507,
+        0.5728771090507507,
+        0.5728771090507507
+      ],
+      "stats": {
+        "n": 3,
+        "first": 0.5728771090507507,
+        "last": 0.5728771090507507,
+        "min": 0.5728771090507507,
+        "max": 0.5728771090507507,
+        "mean": 0.5728771090507507,
+        "head_quarter_mean": 0.5728771090507507,
+        "tail_quarter_mean": 0.5728771090507507,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": 7.127326623662904e-17,
+        "direction": "flat"
+      }
+    },
+    "task/cube_dropped_rate": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "stats": {
+        "n": 3,
+        "first": 0.0,
+        "last": 0.0,
+        "min": 0.0,
+        "max": 0.0,
+        "mean": 0.0,
+        "head_quarter_mean": 0.0,
+        "tail_quarter_mean": 0.0,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": 0.0,
+        "direction": "flat"
+      }
+    },
+    "Loss/value": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        0.005918125621974468,
+        0.005918125621974468,
+        0.005918125621974468
+      ],
+      "stats": {
+        "n": 3,
+        "first": 0.005918125621974468,
+        "last": 0.005918125621974468,
+        "min": 0.005918125621974468,
+        "max": 0.005918125621974468,
+        "mean": 0.005918125621974468,
+        "head_quarter_mean": 0.005918125621974468,
+        "tail_quarter_mean": 0.005918125621974468,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": 6.970111949557385e-19,
+        "direction": "flat"
+      }
+    },
+    "Loss/surrogate": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        0.061224304139614105,
+        0.061224304139614105,
+        0.061224304139614105
+      ],
+      "stats": {
+        "n": 3,
+        "first": 0.061224304139614105,
+        "last": 0.061224304139614105,
+        "min": 0.061224304139614105,
+        "max": 0.061224304139614105,
+        "mean": 0.061224304139614105,
+        "head_quarter_mean": 0.061224304139614105,
+        "tail_quarter_mean": 0.061224304139614105,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": 6.112586263207685e-18,
+        "direction": "flat"
+      }
+    },
+    "Loss/entropy": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        -1.3350778818130493,
+        -1.3350778818130493,
+        -1.3350778818130493
+      ],
+      "stats": {
+        "n": 3,
+        "first": -1.3350778818130493,
+        "last": -1.3350778818130493,
+        "min": -1.3350778818130493,
+        "max": -1.3350778818130493,
+        "mean": -1.3350778818130493,
+        "head_quarter_mean": -1.3350778818130493,
+        "tail_quarter_mean": -1.3350778818130493,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": -2.31730144734312e-16,
+        "direction": "flat"
+      }
+    },
+    "Loss/learning_rate": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        4.999999873689376e-05,
+        4.999999873689376e-05,
+        4.999999873689376e-05
+      ],
+      "stats": {
+        "n": 3,
+        "first": 4.999999873689376e-05,
+        "last": 4.999999873689376e-05,
+        "min": 4.999999873689376e-05,
+        "max": 4.999999873689376e-05,
+        "mean": 4.999999873689376e-05,
+        "head_quarter_mean": 4.999999873689376e-05,
+        "tail_quarter_mean": 4.999999873689376e-05,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": 6.198524469777056e-21,
+        "direction": "flat"
+      }
+    },
+    "Policy/mean_std": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        0.19990776479244232,
+        0.19990776479244232,
+        0.19990776479244232
+      ],
+      "stats": {
+        "n": 3,
+        "first": 0.19990776479244232,
+        "last": 0.19990776479244232,
+        "min": 0.19990776479244232,
+        "max": 0.19990776479244232,
+        "mean": 0.19990776479244232,
+        "head_quarter_mean": 0.19990776479244232,
+        "tail_quarter_mean": 0.19990776479244232,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": 1.1891577808497021e-17,
+        "direction": "flat"
+      }
+    },
+    "Perf/total_fps": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        1646.0,
+        1655.0,
+        1665.0
+      ],
+      "stats": {
+        "n": 3,
+        "first": 1646.0,
+        "last": 1665.0,
+        "min": 1646.0,
+        "max": 1665.0,
+        "mean": 1655.3333333333333,
+        "head_quarter_mean": 1646.0,
+        "tail_quarter_mean": 1665.0,
+        "head_to_tail_delta": 19.0,
+        "slope_per_iter": 9.50000000000023,
+        "direction": "up"
+      }
+    },
+    "Perf/collection_time": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        0.9693493843078613,
+        0.9600443840026855,
+        0.9512262344360352
+      ],
+      "stats": {
+        "n": 3,
+        "first": 0.9693493843078613,
+        "last": 0.9512262344360352,
+        "min": 0.9512262344360352,
+        "max": 0.9693493843078613,
+        "mean": 0.960206667582194,
+        "head_quarter_mean": 0.9693493843078613,
+        "tail_quarter_mean": 0.9512262344360352,
+        "head_to_tail_delta": -0.018123149871826172,
+        "slope_per_iter": -0.009061574935913131,
+        "direction": "down"
+      }
+    },
+    "Perf/learning_time": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        0.19659018516540527,
+        0.19956660270690918,
+        0.20171785354614258
+      ],
+      "stats": {
+        "n": 3,
+        "first": 0.19659018516540527,
+        "last": 0.20171785354614258,
+        "min": 0.19659018516540527,
+        "max": 0.20171785354614258,
+        "mean": 0.1992915471394857,
+        "head_quarter_mean": 0.19659018516540527,
+        "tail_quarter_mean": 0.20171785354614258,
+        "head_to_tail_delta": 0.005127668380737305,
+        "slope_per_iter": 0.0025638341903686467,
+        "direction": "up"
+      }
+    },
+    "Train/mean_reward": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        -0.01271270401775837,
+        -0.01271270401775837,
+        -0.01271270401775837
+      ],
+      "stats": {
+        "n": 3,
+        "first": -0.01271270401775837,
+        "last": -0.01271270401775837,
+        "min": -0.01271270401775837,
+        "max": -0.01271270401775837,
+        "mean": -0.01271270401775837,
+        "head_quarter_mean": -0.01271270401775837,
+        "tail_quarter_mean": -0.01271270401775837,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": 2.8634573126540907e-19,
+        "direction": "flat"
+      }
+    },
+    "Train/mean_episode_length": {
+      "steps": [
+        0,
+        0,
+        0
+      ],
+      "values": [
+        28.75,
+        28.75,
+        28.75
+      ],
+      "stats": {
+        "n": 3,
+        "first": 28.75,
+        "last": 28.75,
+        "min": 28.75,
+        "max": 28.75,
+        "mean": 28.75,
+        "head_quarter_mean": 28.75,
+        "tail_quarter_mean": 28.75,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": 3.868187178428551e-15,
+        "direction": "flat"
+      }
+    },
+    "Train/mean_reward/time": {
+      "steps": [
+        1,
+        1,
+        1
+      ],
+      "values": [
+        -0.01271270401775837,
+        -0.01271270401775837,
+        -0.01271270401775837
+      ],
+      "stats": {
+        "n": 3,
+        "first": -0.01271270401775837,
+        "last": -0.01271270401775837,
+        "min": -0.01271270401775837,
+        "max": -0.01271270401775837,
+        "mean": -0.01271270401775837,
+        "head_quarter_mean": -0.01271270401775837,
+        "tail_quarter_mean": -0.01271270401775837,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": 2.8634573126540907e-19,
+        "direction": "flat"
+      }
+    },
+    "Train/mean_episode_length/time": {
+      "steps": [
+        1,
+        1,
+        1
+      ],
+      "values": [
+        28.75,
+        28.75,
+        28.75
+      ],
+      "stats": {
+        "n": 3,
+        "first": 28.75,
+        "last": 28.75,
+        "min": 28.75,
+        "max": 28.75,
+        "mean": 28.75,
+        "head_quarter_mean": 28.75,
+        "tail_quarter_mean": 28.75,
+        "head_to_tail_delta": 0.0,
+        "slope_per_iter": 3.868187178428551e-15,
+        "direction": "flat"
+      }
+    }
+  }
+}

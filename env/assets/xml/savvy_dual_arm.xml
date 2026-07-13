@@ -1,0 +1,211 @@
+<!--
+  Savvy2 双臂 MJCF — 用于 RL 训练
+  基于 savvy2_both_arms.urdf，由 MuJoCo 编译器自动转换运动学，
+  手动添加简化碰撞体 + PD 位置伺服执行器 + TCP body + 视觉 mesh。
+
+  运动学链 (URDF):
+    base_link → root_link → kneel_link → wrist_link → body_link
+      → baselink_R → link1~7_R → tcp_R
+      → baselink_L → link1~7_L → tcp_L
+
+  关节限位（rad，来自 URDF）:
+    J1: ±2.9671, J2: ±2.0944, J3: ±2.9671,
+    J4: [-2.4435, 1.5184], J5: ±2.96, J6: ±0.83776,
+    J7_R: [-1.2217, 1.5708], J7_L: [-1.5708, 1.2217]
+-->
+<mujoco model="savvy2_dual_arm">
+  <compiler angle="radian" autolimits="true" meshdir="../meshes"/>
+
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast">
+    <flag contact="enable"/>
+  </option>
+
+  <default>
+    <joint armature="0.01" damping="5.0" frictionloss="0.1"/>
+    <geom condim="4" friction="0.8 0.02 0.01" margin="0.001"/>
+    <position kp="100" kv="10"/>
+  </default>
+
+  <!-- Mesh 资源 -->
+  <asset>
+    <mesh name="baselink_R" file="savvy2/baselink_R.STL"/>
+    <mesh name="link1_R" file="savvy2/link1_R.STL"/>
+    <mesh name="link2_R" file="savvy2/link2_R.STL"/>
+    <mesh name="link3_R" file="savvy2/link3_R.STL"/>
+    <mesh name="link4_R" file="savvy2/link4_R.STL"/>
+    <mesh name="link5_R" file="savvy2/link5_R.STL"/>
+    <mesh name="link6_R" file="savvy2/link6_R.STL"/>
+    <mesh name="link7_R" file="savvy2/link7_R.STL"/>
+    <mesh name="baselink_L" file="savvy2/baselink_L.STL"/>
+    <mesh name="link1_L" file="savvy2/link1_L.STL"/>
+    <mesh name="link2_L" file="savvy2/link2_L.STL"/>
+    <mesh name="link3_L" file="savvy2/link3_L.STL"/>
+    <mesh name="link4_L" file="savvy2/link4_L.STL"/>
+    <mesh name="link5_L" file="savvy2/link5_l.STL"/>
+    <mesh name="link6_L" file="savvy2/link6_L.STL"/>
+    <mesh name="link7_L" file="savvy2/link7_L.STL"/>
+  </asset>
+
+  <worldbody>
+    <geom name="floor" type="plane" size="2 2 0.1" rgba="0.9 0.9 0.9 1"/>
+
+    <!-- 桌面与抓取任务物体 -->
+    <body name="table" pos="0.55 0.25 0.35">
+      <geom name="table_top" type="box" size="0.55 0.70 0.02" pos="0 0 0.55" rgba="0.55 0.35 0.20 1" mass="5.0"/>
+      <geom name="table_leg_front_left" type="box" size="0.03 0.03 0.18" pos="0.45 0.55 0.18" rgba="0.35 0.25 0.15 1" mass="1.0"/>
+      <geom name="table_leg_front_right" type="box" size="0.03 0.03 0.18" pos="0.45 -0.55 0.18" rgba="0.35 0.25 0.15 1" mass="1.0"/>
+      <geom name="table_leg_back_left" type="box" size="0.03 0.03 0.18" pos="-0.45 0.55 0.18" rgba="0.35 0.25 0.15 1" mass="1.0"/>
+      <geom name="table_leg_back_right" type="box" size="0.03 0.03 0.18" pos="-0.45 -0.55 0.18" rgba="0.35 0.25 0.15 1" mass="1.0"/>
+    </body>
+
+    <body name="cube" pos="0.30 0.35 0.915">
+      <freejoint name="cube_free"/>
+      <geom name="cube_geom" type="box" size="0.025 0.025 0.025" rgba="0.8 0.4 0.2 1" mass="0.1"/>
+    </body>
+
+    <body name="target" pos="0.52 0.40 0.915">
+      <!-- 放置盘：直径 10cm(半径0.05)、厚 1cm 的扁圆柱，纯视觉标记(不参与碰撞) -->
+      <geom name="target_geom" type="cylinder" size="0.05 0.005" rgba="0.2 0.9 0.2 0.5" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- 固定底座 (简化几何) -->
+    <body name="base_structure" pos="0 0 0">
+      <geom name="chassis" type="box" size="0.23 0.23 0.13" pos="0 0 0.13" rgba="0.3 0.3 0.35 1" mass="59.0" contype="0" conaffinity="0"/>
+      <geom name="pole" type="capsule" fromto="0.11 0 0.27 0.119 0 1.05" size="0.04" rgba="0.87 0.91 1 1" mass="16.0" contype="0" conaffinity="0"/>
+      <geom name="body_box" type="box" size="0.04 0.08 0.18" pos="0.119 0 1.19" rgba="0.87 0.91 1 1" mass="2.574" contype="0" conaffinity="0"/>
+    </body>
+
+    <!-- ===== 右臂 (B / R) ===== -->
+    <body name="link1_R" pos="0.118997 -0.19945 1.19383" quat="-0.707107 -0.707107 0 0">
+      <joint name="joint1_R" type="hinge" axis="0 0 1" range="-2.9671 2.9671" damping="8.0"/>
+      <!-- 碰撞体 -->
+      <geom name="col_link1_R" type="capsule" fromto="0 0 0.06 0 0 -0.06" size="0.04" mass="1.726" rgba="0.87 0.91 1 0.3" group="1"/>
+      <!-- 视觉 mesh -->
+      <geom name="vis_baselink_R" type="mesh" mesh="baselink_R" pos="0 0 -0.11995" rgba="0.87 0.91 1 1" contype="0" conaffinity="0" mass="0.01" group="0"/>
+      <geom name="vis_link1_R" type="mesh" mesh="link1_R" rgba="0.87 0.91 1 1" contype="0" conaffinity="0" mass="0.01" group="0"/>
+
+      <body name="link2_R" quat="0.707105 0.707108 0 0">
+        <joint name="joint2_R" type="hinge" axis="0 0 1" range="-2.0944 2.0944" damping="8.0"/>
+        <geom name="col_link2_R" type="capsule" fromto="0 0 0 0 0.2735 0" size="0.035" mass="1.524" rgba="0.87 0.91 1 0.3" group="1"/>
+        <geom name="vis_link2_R" type="mesh" mesh="link2_R" rgba="0.87 0.91 1 1" contype="0" conaffinity="0" mass="0.01" group="0"/>
+
+        <body name="link3_R" pos="0 0.2735 0" quat="0.707105 -0.707108 0 0">
+          <joint name="joint3_R" type="hinge" axis="0 0 1" range="-2.9671 2.9671" damping="5.0"/>
+          <geom name="col_link3_R" type="capsule" fromto="0 0 0.04 0 0 -0.06" size="0.035" mass="1.514" rgba="0.87 0.91 1 0.3" group="1"/>
+          <geom name="vis_link3_R" type="mesh" mesh="link3_R" rgba="0.87 0.91 1 1" contype="0" conaffinity="0" mass="0.01" group="0"/>
+
+          <body name="link4_R" pos="0.02 0 0" quat="-2.59734e-06 2.59735e-06 0.707108 -0.707105">
+            <joint name="joint4_R" type="hinge" axis="0 0 1" range="-2.4435 1.5184" damping="5.0"/>
+            <geom name="col_link4_R" type="capsule" fromto="0 0 0 0 -0.2824 0" size="0.030" mass="0.747" rgba="1 0.95 0.91 0.3" group="1"/>
+            <geom name="vis_link4_R" type="mesh" mesh="link4_R" rgba="1 0.95 0.91 1" contype="0" conaffinity="0" mass="0.01" group="0"/>
+
+            <body name="link5_R" pos="0.02 -0.2824 0" quat="-2.59734e-06 2.59735e-06 -0.707108 0.707105">
+              <joint name="joint5_R" type="hinge" axis="0 0 1" range="-2.96 2.96" damping="3.0"/>
+              <geom name="col_link5_R" type="capsule" fromto="0 0 0 0 0 -0.15" size="0.028" mass="0.739" rgba="0.87 0.91 1 0.3" group="1"/>
+              <geom name="vis_link5_R" type="mesh" mesh="link5_R" rgba="0.87 0.91 1 1" contype="0" conaffinity="0" mass="0.01" group="0"/>
+
+              <body name="link6_R" quat="0.499998 0.5 -0.5 0.500002">
+                <joint name="joint6_R" type="hinge" axis="0 0 1" range="-0.83776 0.83776" damping="2.0"/>
+                <geom name="col_link6_R" type="capsule" fromto="0 0 0 0 -0.02 0" size="0.025" mass="0.529" rgba="0.87 0.91 1 0.3" group="1"/>
+                <geom name="vis_link6_R" type="mesh" mesh="link6_R" rgba="0.87 0.91 1 1" contype="0" conaffinity="0" mass="0.01" group="0"/>
+
+                <body name="link7_R" quat="0.499998 0.5 -0.5 0.500002">
+                  <joint name="joint7_R" type="hinge" axis="0 0 1" range="-1.2217 1.5708" damping="1.0"/>
+                  <geom name="col_link7_R" type="capsule" fromto="0 0 0 0 -0.06 0" size="0.022" mass="0.411" rgba="1 0.95 0.91 0.3" group="1"/>
+                  <geom name="vis_link7_R" type="mesh" mesh="link7_R" rgba="1 0.95 0.91 1" contype="0" conaffinity="0" mass="0.01" group="0"/>
+
+                  <!-- TCP -->
+                  <body name="tcp_R" pos="-0.0685 -0.09975 -0.0175">
+                    <geom type="sphere" size="0.015" rgba="1 0 0 0.8" mass="0.01" contype="0" conaffinity="0"/>
+                    <camera name="camera_R" pos="0.0 0.0 0.05" quat="0.707107 0.707107 0 0" fovy="60"/>
+                  </body>
+                  <body name="gripper_R" pos="0 -0.007 0">
+                    <geom type="box" size="0.012 0.012 0.011" pos="0 0 0.011" rgba="0.75 0.75 0.75 1" contype="0" conaffinity="0" mass="0.01" group="0"/>
+                    <geom type="box" size="0.008 0.012 0.02" pos="0.018 0 0.024" rgba="0.75 0.75 0.75 1" contype="0" conaffinity="0" mass="0.01" group="0"/>
+                    <geom type="box" size="0.008 0.012 0.02" pos="-0.018 0 0.024" rgba="0.75 0.75 0.75 1" contype="0" conaffinity="0" mass="0.01" group="0"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- ===== 左臂 (A / L) ===== -->
+    <body name="link1_L" pos="0.118997 0.19945 1.19383" quat="-0.707107 0.707107 0 0">
+      <joint name="joint1_L" type="hinge" axis="0 0 1" range="-2.9671 2.9671" damping="8.0"/>
+      <geom name="col_link1_L" type="capsule" fromto="0 0 0.06 0 0 -0.06" size="0.04" mass="1.716" rgba="1 0.95 0.91 0.3" group="1"/>
+      <geom name="vis_baselink_L" type="mesh" mesh="baselink_L" pos="0 0 -0.11995" rgba="0.87 0.91 1 1" contype="0" conaffinity="0" mass="0.01" group="0"/>
+      <geom name="vis_link1_L" type="mesh" mesh="link1_L" rgba="1 0.95 0.91 1" contype="0" conaffinity="0" mass="0.01" group="0"/>
+
+      <body name="link2_L" quat="0.707105 0.707108 0 0">
+        <joint name="joint2_L" type="hinge" axis="0 0 1" range="-2.0944 2.0944" damping="8.0"/>
+        <geom name="col_link2_L" type="capsule" fromto="0 0 0 0 0.2735 0" size="0.035" mass="1.524" rgba="1 0.95 0.91 0.3" group="1"/>
+        <geom name="vis_link2_L" type="mesh" mesh="link2_L" rgba="1 0.95 0.91 1" contype="0" conaffinity="0" mass="0.01" group="0"/>
+
+        <body name="link3_L" pos="0 0.2735 0" quat="0.707105 -0.707108 0 0">
+          <joint name="joint3_L" type="hinge" axis="0 0 1" range="-2.9671 2.9671" damping="5.0"/>
+          <geom name="col_link3_L" type="capsule" fromto="0 0 0.04 0 0 -0.06" size="0.035" mass="1.507" rgba="0.87 0.91 1 0.3" group="1"/>
+          <geom name="vis_link3_L" type="mesh" mesh="link3_L" rgba="0.87 0.91 1 1" contype="0" conaffinity="0" mass="0.01" group="0"/>
+
+          <body name="link4_L" pos="0.02 0 0" quat="-2.59734e-06 2.59735e-06 -0.707108 0.707105">
+            <joint name="joint4_L" type="hinge" axis="0 0 1" range="-2.4435 1.5184" damping="5.0"/>
+            <geom name="col_link4_L" type="capsule" fromto="0 0 0 0 -0.2824 0" size="0.030" mass="0.740" rgba="0.87 0.91 1 0.3" group="1"/>
+            <geom name="vis_link4_L" type="mesh" mesh="link4_L" rgba="0.87 0.91 1 1" contype="0" conaffinity="0" mass="0.01" group="0"/>
+
+            <body name="link5_L" pos="0.02 -0.2824 0" quat="-2.59734e-06 2.59735e-06 0.707108 -0.707105">
+              <joint name="joint5_L" type="hinge" axis="0 0 1" range="-2.96 2.96" damping="3.0"/>
+              <geom name="col_link5_L" type="capsule" fromto="0 0 0 0 0 -0.15" size="0.028" mass="0.739" rgba="0.87 0.91 1 0.3" group="1"/>
+              <geom name="vis_link5_L" type="mesh" mesh="link5_L" rgba="0.87 0.91 1 1" contype="0" conaffinity="0" mass="0.01" group="0"/>
+
+              <body name="link6_L" quat="0.499998 0.5 -0.5 0.500002">
+                <joint name="joint6_L" type="hinge" axis="0 0 1" range="-0.83776 0.83776" damping="2.0"/>
+                <geom name="col_link6_L" type="capsule" fromto="0 0 0 0 -0.02 0" size="0.025" mass="0.529" rgba="0.87 0.91 1 0.3" group="1"/>
+                <geom name="vis_link6_L" type="mesh" mesh="link6_L" rgba="0.87 0.91 1 1" contype="0" conaffinity="0" mass="0.01" group="0"/>
+
+                <body name="link7_L" quat="0.5 0.500002 -0.499998 0.5">
+                  <joint name="joint7_L" type="hinge" axis="0 0 1" range="-1.5708 1.2217" damping="1.0"/>
+                  <geom name="col_link7_L" type="capsule" fromto="0 0 0 0 -0.06 0" size="0.022" mass="0.414" rgba="0.87 0.91 1 0.3" group="1"/>
+                  <geom name="vis_link7_L" type="mesh" mesh="link7_L" rgba="0.87 0.91 1 1" contype="0" conaffinity="0" mass="0.01" group="0"/>
+
+                  <!-- 相机（保留在原安装位置，与抓取点解耦） -->
+                  <camera name="camera_L" pos="0.0685 -0.09975 0.0675" quat="0.707107 0.707107 0 0" fovy="60"/>
+                  <!-- TCP：夹爪抓取点 = link7_L 坐标系 -Y 方向偏移 0.12m -->
+                  <body name="tcp_L" pos="0 -0.12 0">
+                    <geom type="sphere" size="0.015" rgba="0 0 1 0.8" mass="0.01" contype="0" conaffinity="0"/>
+                  </body>
+                  <body name="gripper_L" pos="0 -0.007 0">
+                    <geom type="box" size="0.012 0.012 0.011" pos="0 0 0.011" rgba="0.75 0.75 0.75 1" contype="0" conaffinity="0" mass="0.01" group="0"/>
+                    <geom type="box" size="0.008 0.012 0.02" pos="0.018 0 0.024" rgba="0.75 0.75 0.75 1" contype="0" conaffinity="0" mass="0.01" group="0"/>
+                    <geom type="box" size="0.008 0.012 0.02" pos="-0.018 0 0.024" rgba="0.75 0.75 0.75 1" contype="0" conaffinity="0" mass="0.01" group="0"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+  </worldbody>
+
+  <!-- PD 位置伺服执行器 -->
+  <actuator>
+    <position name="act_joint1_R" joint="joint1_R" kp="100" kv="10"/>
+    <position name="act_joint2_R" joint="joint2_R" kp="100" kv="10"/>
+    <position name="act_joint3_R" joint="joint3_R" kp="80"  kv="8"/>
+    <position name="act_joint4_R" joint="joint4_R" kp="80"  kv="8"/>
+    <position name="act_joint5_R" joint="joint5_R" kp="40"  kv="5"/>
+    <position name="act_joint6_R" joint="joint6_R" kp="40"  kv="5"/>
+    <position name="act_joint7_R" joint="joint7_R" kp="40"  kv="5"/>
+    <position name="act_joint1_L" joint="joint1_L" kp="100" kv="10"/>
+    <position name="act_joint2_L" joint="joint2_L" kp="100" kv="10"/>
+    <position name="act_joint3_L" joint="joint3_L" kp="80"  kv="8"/>
+    <position name="act_joint4_L" joint="joint4_L" kp="80"  kv="8"/>
+    <position name="act_joint5_L" joint="joint5_L" kp="40"  kv="5"/>
+    <position name="act_joint6_L" joint="joint6_L" kp="40"  kv="5"/>
+    <position name="act_joint7_L" joint="joint7_L" kp="40"  kv="5"/>
+  </actuator>
+
+</mujoco>

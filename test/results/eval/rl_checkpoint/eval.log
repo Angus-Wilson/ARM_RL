@@ -1,0 +1,8 @@
+模型加载: test/results/runs/rl_smoke_test/model_0.pt
+  推断维度: obs=31, act=7, hidden=[256, 128, 64]
+评估任务: episode=8.0s, cube=(0.30, 0.35), goal=(0.45, 0.35), jitter=0.005/0.005m
+  ep   1 | reward     -0.1 | grasped False | -
+
+==================================================
+  成功率: 0/1 (0%)
+  平均奖励: -0.1

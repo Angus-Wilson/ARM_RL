@@ -1,0 +1,7 @@
+[ok] test/results/runs/rl_smoke_test -> training_report.json / training_report.csv / training_report.md
+       - mean_reward 趋势: flat (首 -0.01 → 末 -0.01, 斜率 0.0000/iter)。
+       - episode 长度始终顶格 (~29)，没有提前成功结束——任务可能从未达成（够不到/抓不到）。
+       - 成功率末值 0.000，最高 0.000。
+       - 抓取率末值 0.000，最高 0.000。
+       - 阶段占比末值：搬运中 0.00 / 已放置 0.000。
+       - 奖励分解(末值均值): reach=0.006, carry_base=0.000, carry_progress=0.000, carry_shape=0.000, place=0.000, penalty=-0.005

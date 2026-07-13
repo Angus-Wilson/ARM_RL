@@ -1,0 +1,14 @@
+# ============================================================
+# ARM_RL ONNX 导出 Smoke Test 配置
+# ============================================================
+# 测试路径与导出配置
+paths:
+  policy_checkpoint: test/results/runs/rl_smoke_test/model_0.pt
+  output_path: test/results/sim2real/onnx/policy.onnx
+
+# 导出运行配置
+experiment:
+  device: cpu
+
+export:
+  opset_version: 11

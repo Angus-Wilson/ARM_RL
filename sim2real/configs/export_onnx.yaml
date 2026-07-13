@@ -1,0 +1,14 @@
+# ============================================================
+# ARM_RL ONNX 导出配置
+# ============================================================
+# 用户常改配置
+paths:
+  policy_checkpoint: runs/left_arm_grasp_stage1b/2026-07-13_09-14-42/model_2500.pt
+  output_path: sim2real/outputs/onnx/policy.onnx
+
+# 导出运行配置
+experiment:
+  device: cpu
+
+export:
+  opset_version: 11

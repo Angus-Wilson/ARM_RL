@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mjlab 机械臂抓取木块任务学习笔记</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202124;
+      --muted: #5f6368;
+      --line: #dadce0;
+      --panel: #f8fafd;
+      --accent: #176b87;
+      --accent-2: #8a4b08;
+      --code: #f3f4f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      line-height: 1.68;
+      background: #ffffff;
+    }
+    header {
+      padding: 40px 24px 24px;
+      border-bottom: 1px solid var(--line);
+      background: #f7fbfc;
+    }
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+    h1 {
+      max-width: 1080px;
+      margin: 0 auto 10px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+    .subtitle {
+      max-width: 1080px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 16px;
+    }
+    h2 {
+      margin-top: 38px;
+      padding-top: 8px;
+      font-size: 24px;
+      border-top: 1px solid var(--line);
+    }
+    h3 {
+      margin-top: 26px;
+      font-size: 19px;
+      color: var(--accent);
+    }
+    p { margin: 12px 0; }
+    a { color: var(--accent); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--code);
+      border-radius: 4px;
+      padding: 2px 5px;
+      font-size: 0.94em;
+    }
+    pre {
+      margin: 14px 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      background: #111827;
+      color: #e5e7eb;
+      border-radius: 8px;
+      line-height: 1.5;
+    }
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      vertical-align: top;
+    }
+    th {
+      background: var(--panel);
+      text-align: left;
+    }
+    .note {
+      border-left: 4px solid var(--accent);
+      background: var(--panel);
+      padding: 12px 14px;
+      margin: 16px 0;
+    }
+    .warn {
+      border-left: 4px solid var(--accent-2);
+      background: #fff8ed;
+      padding: 12px 14px;
+      margin: 16px 0;
+    }
+    .starter {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      margin: 22px 0 30px;
+      background: #fbfdff;
+    }
+    .starter h2 {
+      border-top: 0;
+      margin-top: 0;
+      padding-top: 0;
+    }
+    .starter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 14px 0;
+    }
+    .starter-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fff;
+    }
+    .starter-box h3 {
+      margin-top: 0;
+    }
+    ul, ol { padding-left: 24px; }
+    li { margin: 5px 0; }
+    .toc {
+      columns: 2;
+      column-gap: 32px;
+      padding: 16px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .toc a {
+      display: block;
+      break-inside: avoid;
+      margin: 4px 0;
+      text-decoration: none;
+    }
+    @media (max-width: 760px) {
+      .toc { columns: 1; }
+      .starter-grid { grid-template-columns: 1fr; }
+      main { padding: 22px 16px 48px; }
+      header { padding: 30px 16px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>mjlab 机械臂抓取木块任务学习笔记</h1>
+    <p class="subtitle">基于当前 <code>mjlab</code> 源码整理：reward、环境、XML/MJCF、训练方式，以及替换为自己 URDF/机械臂时的代码路线。目标是把它变成一份能直接指导接入新机械臂的改造手册。</p>
+  </header>
+  <main>
+    <nav class="toc" aria-label="目录">
+      <a href="#starter">开始前：你需要给我什么</a>
+      <a href="#files">1. 关键文件</a>
+      <a href="#sim">2. 仿真环境</a>
+      <a href="#env">3. 环境配置</a>
+      <a href="#reward">4. Reward</a>
+      <a href="#obs">5. Observation</a>
+      <a href="#command">6. Command</a>
+      <a href="#action">7. Action/Actuator</a>
+      <a href="#xml">8. XML/MJCF</a>
+      <a href="#il">9. 是否需要模仿学习</a>
+      <a href="#replace">10. 替换自己的机械臂</a>
+      <a href="#commands">11. 训练命令</a>
+      <a href="#place">12. 放置任务建议</a>
+      <a href="#tune">13. 调参优先级</a>
+      <a href="#checklist">14. 最小清单</a>
+    </nav>
+
+    <section id="starter" class="starter">
+      <h2>开始搭建前：你需要给我什么</h2>
+      <p>如果你希望我直接开始把自己的机械臂接进这个项目，最好把下面资料放到一个目录里，或告诉我它们的路径。资料越完整，我能越快从“能加载模型”推进到“能打开仿真、注册任务、跑 PPO smoke test”。</p>
+
+      <h3>必需文件</h3>
+      <table>
+        <tr><th>资料</th><th>用途</th><th>备注</th></tr>
+        <tr><td>机械臂 <code>URDF</code> 或 MuJoCo <code>MJCF/XML</code></td><td>生成/加载机器人模型</td><td>当前项目实际加载 MuJoCo <code>MjSpec</code> / MJCF XML；如果只有 URDF，需要先转换和清理</td></tr>
+        <tr><td>mesh 文件夹</td><td>让视觉模型和碰撞模型正常加载</td><td>常见格式是 <code>.stl</code>、<code>.dae</code>、<code>.obj</code>；路径要和 URDF/MJCF 对得上</td></tr>
+        <tr><td>关节名称、关节限位、默认初始姿态</td><td>配置 <code>HOME_KEYFRAME</code>、action、reward 限位</td><td>最好说明哪些关节需要控制，哪些是 mimic/passive</td></tr>
+        <tr><td>夹爪说明</td><td>配置抓取动作、指尖碰撞、mimic/equality</td><td>包括左右指关节名、开合范围、是否一个电机驱动两个手指</td></tr>
+        <tr><td>末端执行器中心点说明</td><td>配置 <code>grasp_site</code></td><td>可以给一个 link 名和相对位姿；没有的话我会先按夹爪中心估一个 site</td></tr>
+        <tr><td>actuator/电机参数</td><td>配置 stiffness、damping、effort limit、action scale</td><td>如果暂时没有真实参数，可以先用保守仿真参数启动</td></tr>
+      </table>
+
+      <div class="starter-grid">
+        <div class="starter-box">
+          <h3>强烈建议提供</h3>
+          <ul>
+            <li>机器人工作空间和桌面/地面坐标说明。</li>
+            <li>木块尺寸、质量、摩擦要求。</li>
+            <li>任务目标：抬高、移动到空中点、放到桌面指定点、释放后稳定等。</li>
+            <li>相机参数和安装位姿。</li>
+            <li>真实机器人控制接口说明。</li>
+            <li>一段操作视频或示意图。</li>
+          </ul>
+        </div>
+        <div class="starter-box">
+          <h3>我可以直接做</h3>
+          <ol>
+            <li>整理机器人资产目录和 mesh 加载。</li>
+            <li>配置 <code>get_robot_cfg()</code>、初始姿态、actuator、action scale。</li>
+            <li>添加或校准 <code>grasp_site</code>、指尖 collision、相机。</li>
+            <li>新建 manipulation config 并注册任务。</li>
+            <li>导出场景，检查 compile、mesh、关节、碰撞。</li>
+            <li>用 zero/random policy 验证，再跑 PPO smoke test。</li>
+          </ol>
+        </div>
+      </div>
+
+      <h3>最小可开工包</h3>
+      <pre><code class="language-text">your_robot.urdf 或 your_robot.xml
+meshes/
+关节控制列表
+夹爪开合关节说明
+默认初始姿态
+希望木块从哪里抓、放到哪里</code></pre>
+      <p class="note">有了这些，我就可以先搭一个能加载、能随机动作、能注册训练任务的版本；真实电机参数、相机、精细 reward 可以后续迭代。</p>
+    </section>
+
+    <section id="files">
+      <h2>1. 项目中与抓取木块最相关的文件</h2>
+      <table>
+        <tr><th>作用</th><th>文件</th></tr>
+        <tr><td>通用抓取/抬升任务配置</td><td><code>tasks/manipulation/lift_cube_env_cfg.py</code></td></tr>
+        <tr><td>YAM 机械臂任务适配</td><td><code>tasks/manipulation/config/yam/env_cfgs.py</code></td></tr>
+        <tr><td>YAM PPO 训练超参数</td><td><code>tasks/manipulation/config/yam/rl_cfg.py</code></td></tr>
+        <tr><td>任务注册</td><td><code>tasks/manipulation/config/yam/__init__.py</code></td></tr>
+        <tr><td>manipulation 奖励函数</td><td><code>tasks/manipulation/mdp/rewards.py</code></td></tr>
+        <tr><td>manipulation 观测函数</td><td><code>tasks/manipulation/mdp/observations.py</code></td></tr>
+        <tr><td>目标点和木块重置命令</td><td><code>tasks/manipulation/mdp/commands.py</code></td></tr>
+        <tr><td>YAM 机械臂常量和 actuator 配置</td><td><code>asset_zoo/robots/i2rt_yam/yam_constants.py</code></td></tr>
+        <tr><td>YAM MuJoCo XML</td><td><code>asset_zoo/robots/i2rt_yam/xmls/yam.xml</code></td></tr>
+        <tr><td>训练/播放/导出入口</td><td><code>scripts/train.py</code>, <code>scripts/play.py</code>, <code>scripts/export_scene.py</code></td></tr>
+      </table>
+      <pre><code class="language-bash">python -m mjlab.scripts.list_envs manipulation</code></pre>
+      <p>当前 YAM 相关任务：<code>Mjlab-Lift-Cube-Yam</code>、<code>Mjlab-Lift-Cube-Yam-Rgb</code>、<code>Mjlab-Lift-Cube-Yam-Depth</code>。</p>
+    </section>
+
+    <section id="sim">
+      <h2>2. 仿真环境是什么</h2>
+      <p>这个项目使用 MuJoCo 做物理仿真，使用 <code>mujoco_warp</code> / Warp 做 GPU 并行仿真，RL 框架是 RSL-RL 的 PPO on-policy runner。环境抽象是 <code>ManagerBasedRlEnv</code>，场景由 <code>Scene</code> 把 terrain、robot、cube、sensor 拼成一个 MuJoCo model。</p>
+      <pre><code class="language-python">sim=SimulationCfg(
+  nconmax=55,
+  njmax=600,
+  mujoco=MujocoCfg(
+    timestep=0.005,
+    iterations=10,
+    ls_iterations=20,
+    impratio=10,
+    cone="elliptic",
+  ),
+),
+decimation=4,
+episode_length_s=20.0</code></pre>
+      <ul>
+        <li>MuJoCo 物理步长：<code>0.005 s</code>。</li>
+        <li>一个 RL step 执行 <code>4</code> 个物理步。</li>
+        <li>控制频率约 <code>50 Hz</code>。</li>
+        <li>episode 长度 <code>20 s</code>，约 <code>1000</code> 个 RL step。</li>
+      </ul>
+    </section>
+
+    <section id="env">
+      <h2>3. 环境是怎么配置出来的</h2>
+      <h3>通用任务配置</h3>
+      <p><code>make_lift_cube_env_cfg()</code> 定义了 observation、action、command、event、reward、termination 和 curriculum。它有意把具体机器人的名字留空，例如末端 site、末端碰撞 body、指尖 geom 正则和 viewer 跟随 body。</p>
+      <h3>YAM 机械臂适配层</h3>
+      <pre><code class="language-python">cfg.scene.entities = {
+  "robot": get_yam_robot_cfg(),
+  "cube": EntityCfg(spec_fn=get_cube_spec),
+}</code></pre>
+      <p><code>tasks/manipulation/config/yam/env_cfgs.py</code> 会把通用任务里的空白补成 YAM 的实际名字：<code>grasp_site</code>、<code>link_6</code>、<code>[lr]f_down(6|7|8|9|10|11)_collision</code>、<code>arm</code> 等。</p>
+      <div class="note">替换自己的机械臂时，优先复刻这个“机器人适配层”，不要一上来大改通用任务。</div>
+    </section>
+
+    <section id="reward">
+      <h2>4. Reward 是怎么设定的</h2>
+      <h3>核心奖励：staged_position_reward</h3>
+      <pre><code class="language-text">reach_error = ||ee_pos - cube_pos||^2
+reaching = exp(-reach_error / reaching_std^2)
+
+position_error = ||target_pos - cube_pos||^2
+bringing = exp(-position_error / bringing_std^2)
+
+reward = reaching * (1 + bringing)</code></pre>
+      <p><code>reaching</code> 鼓励末端靠近木块，<code>bringing</code> 鼓励木块靠近目标点。两者相乘，相当于先让策略学会接近木块，再让“木块到目标”的奖励更有效。</p>
+      <h3>精细目标奖励：bring_object_reward</h3>
+      <pre><code class="language-text">reward = exp(-||target_pos - cube_pos||^2 / std^2)</code></pre>
+      <p><code>std=0.05</code>，奖励更尖锐，用来鼓励木块精确到达目标点。</p>
+      <h3>其他奖励项</h3>
+      <table>
+        <tr><th>项</th><th>权重</th><th>含义</th></tr>
+        <tr><td><code>action_rate_l2</code></td><td><code>-0.01</code></td><td>动作变化平滑惩罚</td></tr>
+        <tr><td><code>joint_pos_limits</code></td><td><code>-10.0</code></td><td>关节限位惩罚</td></tr>
+        <tr><td><code>joint_vel_hinge</code></td><td>curriculum 从 <code>-0.01</code> 到 <code>-1.0</code></td><td>超过速度阈值才惩罚</td></tr>
+      </table>
+      <p>当前任务不是用“是否抓住”的离散检测作为主奖励，而是用连续位置奖励塑形。</p>
+    </section>
+
+    <section id="obs">
+      <h2>5. Observation 是怎么设定的</h2>
+      <table>
+        <tr><th>名称</th><th>函数</th><th>含义</th></tr>
+        <tr><td><code>joint_pos</code></td><td><code>mdp.joint_pos_rel</code></td><td>相对默认姿态的关节位置</td></tr>
+        <tr><td><code>joint_vel</code></td><td><code>mdp.joint_vel_rel</code></td><td>关节速度</td></tr>
+        <tr><td><code>ee_to_cube</code></td><td><code>ee_to_object_distance</code></td><td>末端到木块向量，转到 base frame</td></tr>
+        <tr><td><code>cube_to_goal</code></td><td><code>object_to_goal_distance</code></td><td>木块到目标向量，转到 base frame</td></tr>
+        <tr><td><code>actions</code></td><td><code>mdp.last_action</code></td><td>上一帧动作</td></tr>
+      </table>
+      <p>视觉版本会添加 RGB 或 Depth 相机观测，并移除 <code>ee_to_cube</code>、<code>cube_to_goal</code> 这类 privileged 信息。</p>
+    </section>
+
+    <section id="command">
+      <h2>6. Command：木块和目标点怎么采样</h2>
+      <p><code>LiftingCommandCfg</code> 负责目标点和木块初始位姿。YAM 默认 dynamic 难度，木块起点范围是 <code>x=(0.2,0.4)</code>、<code>y=(-0.2,0.2)</code>、<code>z=(0.02,0.05)</code>，目标点默认是 <code>x=(0.3,0.5)</code>、<code>y=(-0.2,0.2)</code>、<code>z=(0.2,0.4)</code>。</p>
+      <p>每次 resample 时会采样目标点，采样木块位置和 yaw，把木块 root pose 写进仿真，并清零速度。成功条件是木块到目标点距离小于 <code>success_threshold=0.05</code>。</p>
+    </section>
+
+    <section id="action">
+      <h2>7. Action 和 actuator 怎么配置</h2>
+      <pre><code class="language-python">JointPositionActionCfg(
+  entity_name="robot",
+  actuator_names=(".*",),
+  scale=0.5,
+  use_default_offset=True,
+)</code></pre>
+      <p>policy 输出归一化动作，环境把动作乘以 <code>scale</code>，再加默认关节位置 offset，然后写入 joint position target。YAM 用 <code>YAM_ACTION_SCALE</code> 覆盖 scale，按每个 actuator 的 effort limit 和 stiffness 计算动作幅度。</p>
+      <p>YAM actuator 包括 <code>joint1</code> 到 <code>joint6</code> 和主动夹爪 <code>left_finger</code>。<code>right_finger</code> 通过 XML equality 与 <code>left_finger</code> 反向耦合。</p>
+    </section>
+
+    <section id="xml">
+      <h2>8. XML/MJCF 机械臂文件怎么配置</h2>
+      <p>YAM XML 位于 <code>asset_zoo/robots/i2rt_yam/xmls/yam.xml</code>。替换机械臂时最重要的是以下元素。</p>
+      <h3>关节</h3>
+      <pre><code class="language-xml">&lt;joint name="joint1" range="-2.61799 3.05433"/&gt;</code></pre>
+      <p>关节名必须和 actuator、初始姿态、action scale、reward joint regex 对得上。</p>
+      <h3>碰撞 geom</h3>
+      <pre><code class="language-xml">&lt;geom name="link6_1_collision" class="collision" .../&gt;
+&lt;geom name="lf_down6_collision" class="sphere_collision" .../&gt;</code></pre>
+      <p>建议保持 <code>xxx_collision</code> 命名，并让指尖接触区域可以用正则单独匹配。</p>
+      <h3>末端 site</h3>
+      <pre><code class="language-xml">&lt;site name="grasp_site" pos="0 -0.03 0.1247" quat="1 0 0 -1"/&gt;</code></pre>
+      <p>reward 和 observation 都依赖这个 site。site 偏了，策略学到的接近目标也会偏。</p>
+      <h3>相机和 equality</h3>
+      <p>视觉任务会通过 <code>robot/camera_d405</code> 找相机。夹爪 mimic 可以用 MJCF equality 表达，例如 YAM 的左右手指反向耦合。</p>
+    </section>
+
+    <section id="il">
+      <h2>9. 需要模仿学习吗</h2>
+      <p>从当前代码看，YAM lift cube 是直接强化学习：PPO、shaped reward、没有 demonstration dataset、没有 behavior cloning loss。tracking 任务里有 motion 文件概念，但那不是当前 manipulation lift cube 任务。</p>
+      <div class="note">当前这种小方块、低维状态观测任务可以直接 PPO。复杂夹爪、稀疏奖励或纯视觉输入时，可以考虑 BC warm-start 或分阶段 curriculum。</div>
+    </section>
+
+    <section id="replace">
+      <h2>10. 如何替换成自己的 URDF/机械臂</h2>
+      <p>MuJoCo 运行的是 MJCF/XML/MjSpec。当前项目没有直接加载 URDF 的封装，推荐先把 URDF 转为 MuJoCo MJCF，再接入项目。</p>
+      <h3>新建机器人资产目录</h3>
+      <pre><code class="language-text">asset_zoo/robots/my_arm/
+  __init__.py
+  my_arm_constants.py
+  xmls/
+    my_arm.xml
+    assets/
+      *.stl</code></pre>
+      <h3>写 robot constants</h3>
+      <pre><code class="language-python">def get_spec() -&gt; mujoco.MjSpec:
+  spec = mujoco.MjSpec.from_file(str(MY_ARM_XML))
+  spec.assets = get_assets(spec.meshdir)
+  return spec
+
+def get_my_arm_robot_cfg() -&gt; EntityCfg:
+  return EntityCfg(
+    init_state=HOME_KEYFRAME,
+    collisions=(COLLISION,),
+    spec_fn=get_spec,
+    articulation=ARTICULATION,
+  )</code></pre>
+      <p>重点配置：<code>HOME_KEYFRAME</code>、<code>CollisionCfg</code>、<code>BuiltinPositionActuatorCfg</code>、<code>EntityArticulationInfoCfg</code>、每个关节的 action scale。</p>
+      <h3>新建任务适配</h3>
+      <pre><code class="language-text">tasks/manipulation/config/my_arm/
+  __init__.py
+  env_cfgs.py
+  rl_cfg.py</code></pre>
+      <p><code>env_cfgs.py</code> 里复用 <code>make_lift_cube_env_cfg()</code>，然后替换 <code>robot</code> entity、动作 scale、末端 site、指尖 geom 正则、非法碰地 body、viewer body。</p>
+      <h3>注册任务</h3>
+      <pre><code class="language-python">register_mjlab_task(
+  task_id="Mjlab-Lift-Cube-MyArm",
+  env_cfg=my_arm_lift_cube_env_cfg(),
+  play_env_cfg=my_arm_lift_cube_env_cfg(play=True),
+  rl_cfg=my_arm_lift_cube_ppo_runner_cfg(),
+  runner_cls=ManipulationOnPolicyRunner,
+)</code></pre>
+    </section>
+
+    <section id="commands">
+      <h2>11. 训练和播放命令</h2>
+      <pre><code class="language-bash">python -m mjlab.scripts.list_envs
+
+python -m mjlab.scripts.train Mjlab-Lift-Cube-Yam \
+  --env.scene.num-envs 1024 \
+  --gpu-ids 0
+
+python -m mjlab.scripts.train Mjlab-Lift-Cube-Yam \
+  --env.scene.num-envs 4 \
+  --gpu-ids none \
+  --agent.max-iterations 2
+
+python -m mjlab.scripts.play Mjlab-Lift-Cube-Yam \
+  --agent random \
+  --num-envs 1 \
+  --viewer viser
+
+python -m mjlab.scripts.export_scene Mjlab-Lift-Cube-Yam \
+  --output-dir /tmp/yam_lift_cube_scene</code></pre>
+    </section>
+
+    <section id="place">
+      <h2>12. 修改成“抓取木块并放到指定点”的建议</h2>
+      <p>当前任务已经在奖励里使用“木块到目标点”，只是目标点高度默认在 <code>z=(0.2,0.4)</code>，更像抬升到空中。如果要放到桌面点：</p>
+      <ol>
+        <li>把目标点 z 改到桌面高度附近，例如 <code>z=(0.04,0.06)</code>。</li>
+        <li>分开设置起点和终点范围，避免重叠。</li>
+        <li>增加目标附近低速度奖励：木块线速度小、角速度小。</li>
+        <li>如果要释放，确保夹爪 action 包含打开自由度，reward 允许目标附近打开。</li>
+        <li>可以分阶段训练：接近、夹住、移动、低速放置、释放。</li>
+      </ol>
+    </section>
+
+    <section id="tune">
+      <h2>13. 调参优先级</h2>
+      <ol>
+        <li>XML 是否能稳定 compile 和仿真。</li>
+        <li>collision geom 是否合理，尤其指尖。</li>
+        <li><code>grasp_site</code> 是否准确。</li>
+        <li>初始姿态是否能到达木块。</li>
+        <li>action scale 是否过大或过小。</li>
+        <li>actuator stiffness/damping/effort_limit 是否合理。</li>
+        <li>木块质量、大小、摩擦是否适合夹爪。</li>
+        <li>reward std 是否和工作空间尺度匹配。</li>
+      </ol>
+      <div class="warn">如果训练完全不动，先用 <code>--agent random</code> 打开 viewer 看动作和接触，再缩小任务范围、增大 reaching_std、降低速度/限位惩罚做排查。</div>
+    </section>
+
+    <section id="checklist">
+      <h2>14. 最小替换清单</h2>
+      <ul>
+        <li>URDF 转 MJCF XML，mesh 路径正确。</li>
+        <li>XML 中每个可控 joint 有合理 <code>range</code>。</li>
+        <li>XML 中有 <code>grasp_site</code> 或等价末端 site。</li>
+        <li>XML 中指尖 collision geom 可被正则匹配。</li>
+        <li>写 <code>asset_zoo/robots/my_arm/my_arm_constants.py</code>。</li>
+        <li>写 <code>get_my_arm_robot_cfg()</code>。</li>
+        <li>配置 actuator stiffness/damping/effort_limit。</li>
+        <li>配置初始姿态 <code>HOME_KEYFRAME</code>。</li>
+        <li>写 <code>tasks/manipulation/config/my_arm/env_cfgs.py</code>。</li>
+        <li>替换 <code>site_names</code>、<code>sensor.primary.pattern</code>、<code>fingertip_geoms</code>、<code>viewer.body_name</code>。</li>
+        <li>注册 <code>Mjlab-Lift-Cube-MyArm</code>。</li>
+        <li>用 random/zero agent 打开 viewer 检查场景。</li>
+        <li>小规模训练 smoke test，再大规模 PPO 训练。</li>
+      </ul>
+      <p class="note">一句话总结：这个项目通过 MuJoCo/MJWarp 搭并行仿真，用 manager config 组合 scene、observation、action、command、reward、termination；抓取任务本身通过“末端靠近木块 + 木块靠近目标点”的 shaped reward 直接 PPO 训练，不需要模仿学习。替换机械臂时，主要工作是把自己的 URDF 整理成可用 MJCF，并像 YAM 一样补齐 robot constants、末端 site、指尖碰撞正则、actuator、初始姿态和任务注册。</p>
+    </section>
+  </main>
+</body>
+</html>

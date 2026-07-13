@@ -1,0 +1,12 @@
+# ============================================================
+# ARM_RL 训练报告 Smoke Test 配置
+# ============================================================
+# 测试路径与报告配置
+paths:
+  run_dir: test/results/runs/rl_smoke_test
+  runs_root: test/results/runs
+
+# 报告生成配置
+report:
+  mode: single
+  metadata: {}

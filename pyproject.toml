@@ -1,0 +1,16 @@
+[project]
+name = "savvy-rl"
+version = "0.1.0"
+description = "Savvy 双臂机械臂强化学习控制 (rsl_rl + MuJoCo)"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "torch>=2.0",
+    "mujoco>=3.0",
+    "numpy>=1.24",
+    "tensorboard>=2.14",
+    "onnx>=1.14",
+    "onnxruntime>=1.16",
+    "rsl-rl-lib>=2.0",
+    "scipy>=1.15.3",
+    "PyYAML>=6.0",
+]

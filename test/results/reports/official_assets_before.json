@@ -1,0 +1,463 @@
+{
+  "runs": [
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_15-26-53/events.out.tfevents.1783754813.hirobot.3998216.0",
+      "size": 6608372,
+      "sha256": "0276be808065855de791e540c080a91080fd297612d3300be52cd784e8579aeb"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_15-26-53/git/savvy_rl.diff",
+      "size": 57354,
+      "sha256": "9f7bfbf45e209e504f3f96504cd28c7d9c597d66be623df10f78374274b56bfe"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_15-26-53/metrics.csv",
+      "size": 2041694,
+      "sha256": "db5fbfc625d7be7ac9bd730f7106e4bebabfb9a097c017a3a3f8760f0e3e91cc"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_15-26-53/metrics.json",
+      "size": 4646110,
+      "sha256": "3aa93cd4aeed3733c3a1130b245aeb8b4e693d188123395e1580921efc639aba"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_15-26-53/model_0.pt",
+      "size": 4367191,
+      "sha256": "945931c6f6f6e19e7f65a6866e373031806e2a86d942e9285bf754add24c4815"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_15-26-53/model_1000.pt",
+      "size": 4367861,
+      "sha256": "15c447710077886e56c67e0b2c4854e7b3d669a526651dc6f16bd5114825747e"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_15-26-53/model_1500.pt",
+      "size": 4367861,
+      "sha256": "5e1b92cb5b6fac60c2cfac757f44ae21c0a29e148f8b57a75e4d45099be2070c"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_15-26-53/model_2000.pt",
+      "size": 4367861,
+      "sha256": "e900b6651d7bcd2b62d278ae506848110901ed39e181fc7ff1b8ca48b158b3cb"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_15-26-53/model_2500.pt",
+      "size": 4367861,
+      "sha256": "2a3d5975d00737a2840fa97671bc223bc18874779cb8d660ef5c42e1be8cf12d"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_15-26-53/model_3000.pt",
+      "size": 4367861,
+      "sha256": "5f6fa5620ea2ab91d2fe3a40310afe0922f731b80c96a948649eb48a40164e33"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_15-26-53/model_3500.pt",
+      "size": 4367861,
+      "sha256": "e94b85439e48be9deca5dab782fced6b2a9bea51160a228e254cb2f11c4883a4"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_15-26-53/model_3999.pt",
+      "size": 4367861,
+      "sha256": "c081852fc7c7809ce9c5a6b3f90d9a553d7dd26d465fb958ab3a8170432d0fbd"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_15-26-53/model_500.pt",
+      "size": 4367787,
+      "sha256": "fd5129a32fa19da5a13e63f13f7c699a996a2cf420e1bddae3dec6432d5ea2cb"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_15-26-53/run_summary.md",
+      "size": 1075,
+      "sha256": "7079a34103c5b8be3c1b96cc3a3fa2856968bda8fbe084bc35a1262f9d695e0e"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_21-05-09/events.out.tfevents.1783775109.hirobot.3562655.0",
+      "size": 6608372,
+      "sha256": "46db5ad8e5585f7040659c5bfe78576d407a474bf5017635d308fee97faf1808"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_21-05-09/git/savvy_rl.diff",
+      "size": 60736,
+      "sha256": "6e9142dbf050dd21e44f2f16eaf0cf46bf6350e2fde0a5b01b149247cfdcd6f4"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_21-05-09/metrics.csv",
+      "size": 2064189,
+      "sha256": "d249a670df9cab56598de65d3a4a43d9af9ff37c874de6744f01b6ef22b4f1e2"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_21-05-09/metrics.json",
+      "size": 4667447,
+      "sha256": "1bde93b26aa18c1c59c1309d32b6b61f21aa9f0466e9d7faa445f3dc98cc0c0c"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_21-05-09/model_0.pt",
+      "size": 1210647,
+      "sha256": "71194b54578cb34647d0858c92ca80f64f16df71780809d56766f8c0e87aa992"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_21-05-09/model_1000.pt",
+      "size": 1211317,
+      "sha256": "f876c42030cec0d764b079e105168ca66e1323265a7e636e2136214e2295254b"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_21-05-09/model_1500.pt",
+      "size": 1211317,
+      "sha256": "b8b40b1dee581f5e4078201edbf74468f65caa298608dbd66cd9573a41cb565f"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_21-05-09/model_2000.pt",
+      "size": 1211317,
+      "sha256": "a30c9dd589d18af120def0a5d3d4cc6a3c5b30226bf5deac23e38be991802cba"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_21-05-09/model_2500.pt",
+      "size": 1211317,
+      "sha256": "9e960819b0b4f84763ba7ec49de35540926c756abe4d029018a018bf62f0ef6c"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_21-05-09/model_3000.pt",
+      "size": 1211317,
+      "sha256": "ddf52e9cb604566533144c4270022f3d9ce61ad589f1e2b79f96f55f2271b3b3"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_21-05-09/model_3500.pt",
+      "size": 1211317,
+      "sha256": "87e7d9cd20cbdc7d0f0964e8b7e9b135247c7a3ee2eec6159ffe661cd50d77e7"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_21-05-09/model_3999.pt",
+      "size": 1211317,
+      "sha256": "d768eb4c697403f47dc50d9376235139c029a62484da43c0e8c7c11443a747d8"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_21-05-09/model_500.pt",
+      "size": 1211243,
+      "sha256": "56edf59c5cb36de3d421a8c73142440d4bb02f4df195447976a54ea27796981d"
+    },
+    {
+      "path": "runs/left_arm_grasp/2026-07-11_21-05-09/run_summary.md",
+      "size": 1402,
+      "sha256": "905c60b924af7045ede4c4895b4eddc891f219dc9949d488ef7d1e75399ba181"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1/2026-07-11_22-36-15/events.out.tfevents.1783780575.hirobot.4056773.0",
+      "size": 4955380,
+      "sha256": "b8b0922c9d3131e0fed943c9a4f7944272a37cd8cf4278d3223f9186b0260d71"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1/2026-07-11_22-36-15/git/savvy_rl.diff",
+      "size": 62570,
+      "sha256": "f1887fe1b547b591f464db9ce4e2caa4fe653bd4dc9dc68ea74d7bab8c746c2d"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1/2026-07-11_22-36-15/metrics.csv",
+      "size": 1453822,
+      "sha256": "f7b13afd5b14efc67977ba8002648d5dcb85fd619069d850b86a5a62e2bfcd12"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1/2026-07-11_22-36-15/metrics.json",
+      "size": 3379074,
+      "sha256": "a328f7ef3cc13257b2efe9cf16acf26b4f3edaa8888e1ecddf727a12586afa21"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1/2026-07-11_22-36-15/model_0.pt",
+      "size": 1210647,
+      "sha256": "a81e5d716f6f328050c545180854caa787f5c7a040b65830b94bb33f3aeaf65e"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1/2026-07-11_22-36-15/model_1000.pt",
+      "size": 1211317,
+      "sha256": "6bee78f376dbfa920afd545a33548d686c8ea54f52d5dfed4c52725764d5bacd"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1/2026-07-11_22-36-15/model_1500.pt",
+      "size": 1211317,
+      "sha256": "7fb8605b91de4a3bff623920c370e6419d8ff3ebafba12f66f05faf5cb1ce831"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1/2026-07-11_22-36-15/model_2000.pt",
+      "size": 1211317,
+      "sha256": "ed94c941b1e371c398b9ca64c628a003ad6bc679e38e40fde56dc3c0664b3b32"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1/2026-07-11_22-36-15/model_2500.pt",
+      "size": 1211317,
+      "sha256": "154d777defec9719dcf133a35aa56ef7b2f2ca0ce5607216fdc4800a915154a7"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1/2026-07-11_22-36-15/model_2999.pt",
+      "size": 1211317,
+      "sha256": "4b7b840a1df03b048de6d1aa8c7359268e606fb2257ebe47faa5caccf9b393d7"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1/2026-07-11_22-36-15/model_500.pt",
+      "size": 1211243,
+      "sha256": "0998cbc2f71bacd7b68b3d2ed1cf1d5a40c3d2702adaa0ee8a919410bb9dac9f"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1/2026-07-11_22-36-15/run_summary.md",
+      "size": 1537,
+      "sha256": "4d8d009d1d74b1645325ed828b1bc87274be71ade166ddf5d702b0fe397bad78"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b/2026-07-13_09-14-42/events.out.tfevents.1783905282.hirobot.2565487.0",
+      "size": 4823130,
+      "sha256": "ac6883f5179476bae561322b39ce4ac0e17d28862655290ee1f1c42cbb11867f"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b/2026-07-13_09-14-42/git/savvy_rl.diff",
+      "size": 67568,
+      "sha256": "caa319daedcb9db8de1751a66da562b38b556bb916216776fd4d4b273d6652d3"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b/2026-07-13_09-14-42/metrics.csv",
+      "size": 1251005,
+      "sha256": "de12af202e4829b60fc5b6f1656f29b31f4e2a8c21b62eb894d9a84f53f35a2f"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b/2026-07-13_09-14-42/metrics.json",
+      "size": 3132227,
+      "sha256": "483f0aa5634aa411f5eb4284c26a729d7863365854a46d0ddc7a00bb4de941de"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b/2026-07-13_09-14-42/model_0.pt",
+      "size": 1210647,
+      "sha256": "f50a4ef8cc01942fc994d23c52c23cf961e8e745c41a48bd2ac4183269918fbc"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b/2026-07-13_09-14-42/model_1000.pt",
+      "size": 1211317,
+      "sha256": "7d12e864fabeef6b44bf7d9189d2f43ba5024fc803754224ac6823fc13c05b4e"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b/2026-07-13_09-14-42/model_1500.pt",
+      "size": 1211317,
+      "sha256": "223a7834bfe4ad6787a53a735e0d04283f47934214a13ea0fa4580a4a7a5fb6f"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b/2026-07-13_09-14-42/model_2000.pt",
+      "size": 1211317,
+      "sha256": "f00270dcf94ed1680c645e9f0c307f73ce5b6bb440c8eb6a284fa3f5ac9cad16"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b/2026-07-13_09-14-42/model_2500.pt",
+      "size": 1211317,
+      "sha256": "82f8ec0e0693564768d73e9a61722c7d4bc23e096b05697abcb6ef006a55cccc"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b/2026-07-13_09-14-42/model_500.pt",
+      "size": 1211243,
+      "sha256": "7ebfad9b13cc090058b1e4d7afdc920a7fe2920c2fd73d4fdd72df9904fcd281"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b/2026-07-13_09-14-42/run_summary.md",
+      "size": 1602,
+      "sha256": "6938ce65d182a8a4c4d57c15d1d7cf0d4c8d9a88861aa2517f1023fb300f1b54"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_13-26-26/events.out.tfevents.1783920386.hirobot.3155267.0",
+      "size": 1649372,
+      "sha256": "b3fbcd033831c0d4f118b757754fda06e1cffa5473c7e35a449c6beb94b6c6cd"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_13-26-26/git/ARM_RL.diff",
+      "size": 129698,
+      "sha256": "cec3d2a53a83a694028e5d3afd9c0b1bdf1530bccb66da14f222a31e8d8defea"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_13-26-26/model_0.pt",
+      "size": 1210647,
+      "sha256": "4881e589ac6558372575f43e1c9dbf125ee0668ed1399a5c3a71cb155a6b9d9d"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_13-26-26/model_100.pt",
+      "size": 1211243,
+      "sha256": "9686db47069bd9b9354f5625db50f5c4420a2d74c6b6c11f1ea8cbda88665dce"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_13-26-26/model_200.pt",
+      "size": 1211243,
+      "sha256": "3bf8fbd4f1c7c1869ec1b117aac2c30e1880b2b25e9c626ba6e4b5508306069f"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_13-26-26/model_300.pt",
+      "size": 1211243,
+      "sha256": "5fb46dcef727444858a5b4130dedb3d9ae1da010836858bdac13b9e47085873e"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_13-26-26/model_400.pt",
+      "size": 1211243,
+      "sha256": "4cba71291d495ecfd1e82a1e87b5909447619b404d6eeda9fe629051ad0cadfe"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_13-26-26/model_500.pt",
+      "size": 1211243,
+      "sha256": "82a78747b66dd051f547586a6b3675f1b7ca9946c684b0d08924901ad94b4e6a"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_13-26-26/model_600.pt",
+      "size": 1211243,
+      "sha256": "aae32642453ba387e28419ad948773134774bc1bffcde441f7893ccb68f19cde"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_13-26-26/model_700.pt",
+      "size": 1211243,
+      "sha256": "77631f57643e1a2f6e86ce94d38fe85802767959f09515a3daacbb1324de6c59"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_13-26-26/model_800.pt",
+      "size": 1211243,
+      "sha256": "a985de4abc1667c680ac47d1e45c9c3e8dbdda7d4c557165d37d750ed10b71b0"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_13-26-26/model_900.pt",
+      "size": 1211243,
+      "sha256": "87cd129079222ee4c878f493f83c09c24fb2778c6ed23041b3f6889782b4838f"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_13-26-26/model_999.pt",
+      "size": 1211243,
+      "sha256": "18850f65d72f3a350c5efcc8b12f26136199f323eb8ae09c2a167138022d0162"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_15-46-37/events.out.tfevents.1783928797.hirobot.3295680.0",
+      "size": 1649356,
+      "sha256": "cbc3acbefc417681983f5f986fdc555c73252681be63df995052bc46291a6fcc"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_15-46-37/git/ARM_RL.diff",
+      "size": 135388,
+      "sha256": "5f7927e024841eb11e724c18447c5472dd50d9ecc63f18768147bfb7c8f5560d"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_15-46-37/model_0.pt",
+      "size": 1210647,
+      "sha256": "4881e589ac6558372575f43e1c9dbf125ee0668ed1399a5c3a71cb155a6b9d9d"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_15-46-37/model_100.pt",
+      "size": 1211243,
+      "sha256": "9686db47069bd9b9354f5625db50f5c4420a2d74c6b6c11f1ea8cbda88665dce"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_15-46-37/model_200.pt",
+      "size": 1211243,
+      "sha256": "3bf8fbd4f1c7c1869ec1b117aac2c30e1880b2b25e9c626ba6e4b5508306069f"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_15-46-37/model_300.pt",
+      "size": 1211243,
+      "sha256": "5fb46dcef727444858a5b4130dedb3d9ae1da010836858bdac13b9e47085873e"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_15-46-37/model_400.pt",
+      "size": 1211243,
+      "sha256": "4cba71291d495ecfd1e82a1e87b5909447619b404d6eeda9fe629051ad0cadfe"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_15-46-37/model_500.pt",
+      "size": 1211243,
+      "sha256": "82a78747b66dd051f547586a6b3675f1b7ca9946c684b0d08924901ad94b4e6a"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_15-46-37/model_600.pt",
+      "size": 1211243,
+      "sha256": "aae32642453ba387e28419ad948773134774bc1bffcde441f7893ccb68f19cde"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_15-46-37/model_700.pt",
+      "size": 1211243,
+      "sha256": "77631f57643e1a2f6e86ce94d38fe85802767959f09515a3daacbb1324de6c59"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_15-46-37/model_800.pt",
+      "size": 1211243,
+      "sha256": "a985de4abc1667c680ac47d1e45c9c3e8dbdda7d4c557165d37d750ed10b71b0"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_15-46-37/model_900.pt",
+      "size": 1211243,
+      "sha256": "87cd129079222ee4c878f493f83c09c24fb2778c6ed23041b3f6889782b4838f"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_15-46-37/model_999.pt",
+      "size": 1211243,
+      "sha256": "18850f65d72f3a350c5efcc8b12f26136199f323eb8ae09c2a167138022d0162"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_15-46-37/training_report.csv",
+      "size": 475902,
+      "sha256": "68acdca99f308ffcac003419a2ca34e0f3f959a826a2ed4e53b73b16a2fc3513"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_15-46-37/training_report.json",
+      "size": 1109704,
+      "sha256": "fe0513d5cbbf8e01caf99af746ba897b2cf58a8b7a869722dd305838f389cd23"
+    },
+    {
+      "path": "runs/left_arm_grasp_stage1b_stable/2026-07-13_15-46-37/training_report.md",
+      "size": 1540,
+      "sha256": "1946856004008eddc055e6c8de302569d6bf5c6a10d0474f5b28db777f9a2d18"
+    }
+  ],
+  "eval": [
+    {
+      "path": "eval/README.md",
+      "size": 201,
+      "sha256": "10b4dd2374fd053282c11a694e2a10eecead49b321801f98ed93b5ba48f307b4"
+    },
+    {
+      "path": "eval/left_arm_grasp_stage1b_stable/2026-07-13_14-59-41/videos/episode_001.mp4",
+      "size": 35587,
+      "sha256": "cce7a567e1ca7ea9ec3b894b529725667066d245b7f658316c51da88b0bc06fc"
+    },
+    {
+      "path": "eval/left_arm_grasp_stage1b_stable/2026-07-13_14-59-41/videos/episode_002.mp4",
+      "size": 35595,
+      "sha256": "69c281682f461d5858fc9a3125351c3575b91776feb58f80b3b35d2429142c33"
+    },
+    {
+      "path": "eval/left_arm_grasp_stage1b_stable/2026-07-13_14-59-41/videos/episode_003.mp4",
+      "size": 35553,
+      "sha256": "eb8f6f53a9a77fcf024d768e4e7b9fb7eea82b13625e714ce7998ddb42cad1eb"
+    },
+    {
+      "path": "eval/left_arm_grasp_stage1b_stable/2026-07-13_14-59-41/videos/episode_004.mp4",
+      "size": 35585,
+      "sha256": "09d9757395c630a151d34d5bb9e5190a6b9a1c9f7c4c3144068d9ea04ff2edef"
+    },
+    {
+      "path": "eval/left_arm_grasp_stage1b_stable/2026-07-13_14-59-41/videos/episode_005.mp4",
+      "size": 35624,
+      "sha256": "8cb857b2b8187445fe5800d67685e3048b6de13d5ed05ba1752b6fb74d24c33a"
+    },
+    {
+      "path": "eval/left_arm_grasp_stage1b_stable/2026-07-13_16-35-27/videos/episode_001.mp4",
+      "size": 35587,
+      "sha256": "cce7a567e1ca7ea9ec3b894b529725667066d245b7f658316c51da88b0bc06fc"
+    },
+    {
+      "path": "eval/left_arm_grasp_stage1b_stable/2026-07-13_16-35-27/videos/episode_002.mp4",
+      "size": 35595,
+      "sha256": "69c281682f461d5858fc9a3125351c3575b91776feb58f80b3b35d2429142c33"
+    },
+    {
+      "path": "eval/left_arm_grasp_stage1b_stable/2026-07-13_16-35-27/videos/episode_003.mp4",
+      "size": 35553,
+      "sha256": "eb8f6f53a9a77fcf024d768e4e7b9fb7eea82b13625e714ce7998ddb42cad1eb"
+    },
+    {
+      "path": "eval/left_arm_grasp_stage1b_stable/2026-07-13_16-35-27/videos/episode_004.mp4",
+      "size": 35585,
+      "sha256": "09d9757395c630a151d34d5bb9e5190a6b9a1c9f7c4c3144068d9ea04ff2edef"
+    },
+    {
+      "path": "eval/left_arm_grasp_stage1b_stable/2026-07-13_16-35-27/videos/episode_005.mp4",
+      "size": 35624,
+      "sha256": "8cb857b2b8187445fe5800d67685e3048b6de13d5ed05ba1752b6fb74d24c33a"
+    }
+  ],
+  "bc_data": [],
+  "sim2real/outputs": []
+}

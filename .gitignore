@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 训练产物
+runs/
+checkpoints/
+*.onnx
+*.engine
+
+# 指标导出产物
+metrics.json
+metrics.csv
+run_summary.md
+
+# IDE / 系统
+.vscode/
+.idea/
+.DS_Store
+
+.agents/
+.codex/

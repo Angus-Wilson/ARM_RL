@@ -1,0 +1,18 @@
+{
+  "project_type": "robot-arm motion-control RL",
+  "imports": "PASS",
+  "paths": "PASS",
+  "configuration": "PASS",
+  "rl_training": "PASS",
+  "checkpoint": "PASS",
+  "evaluation": "PASS",
+  "training_report": "PASS",
+  "onnx_export": "PASS",
+  "onnx_runtime_parity": "PASS",
+  "official_assets_protected": "PASS",
+  "skipped": [
+    "BC data collection/training",
+    "world-model training",
+    "robot actuation"
+  ]
+}

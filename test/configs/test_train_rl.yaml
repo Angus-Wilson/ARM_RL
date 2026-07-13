@@ -1,0 +1,103 @@
+# ============================================================
+# ARM_RL RL 训练 Smoke Test 配置
+# ============================================================
+# 测试路径与训练配置
+# ============================================================
+paths:
+  output_dir: test/results/runs
+  resume_checkpoint: null
+  timestamped_run: false
+
+experiment:
+  name: rl_smoke_test
+  seed: 42
+  device: cuda
+
+task:
+  environment_name: savvy_tabletop
+  task_name: left_arm_grasp_place
+  task_id: stage1b_place
+
+observation:
+  state_dim: 31
+
+action:
+  action_dim: 7
+  control_mode: joint_position_delta
+  action_scale: 0.07
+
+# ============================================================
+# 任务与仿真配置
+# ============================================================
+environment:
+  num_envs: 32
+  episode_length_s: 8.0
+  cube_center_x: 0.30
+  cube_center_y: 0.35
+  goal_center_x: 0.45
+  goal_center_y: 0.35
+  cube_xy_jitter: 0.005
+  goal_xy_jitter: 0.005
+  home_joint_jitter: 0.005
+
+robot:
+  name: savvy_dual_arm
+  controlled_arm: left
+  locked_arm: right
+
+controller:
+  control_frequency: 50
+  simulation_frequency: 500
+
+policy:
+  actor_observation: policy
+  critic_observation: policy
+
+training:
+  max_iterations: 1
+  num_steps_per_env: 60
+  checkpoint_interval: 1
+  check_for_nan: true
+  multi_gpu: null
+  torch_compile_mode: null
+
+# ============================================================
+# ARM_RL 特有配置
+# ============================================================
+actor:
+  class_name: rsl_rl.models.MLPModel
+  hidden_dims: [256, 128, 64]
+  activation: elu
+  distribution:
+    class_name: rsl_rl.modules.GaussianDistribution
+    init_std: 0.20
+    std_range: [0.08, 0.20]
+
+critic:
+  class_name: rsl_rl.models.MLPModel
+  hidden_dims: [256, 128, 64]
+  activation: elu
+
+ppo:
+  class_name: rsl_rl.algorithms.PPO
+  num_learning_epochs: 2
+  num_mini_batches: 8
+  clip_param: 0.15
+  gamma: 0.99
+  lam: 0.95
+  value_loss_coef: 0.5
+  entropy_coef: 0.0
+  learning_rate: 0.00005
+  max_grad_norm: 0.5
+  use_clipped_value_loss: true
+  normalize_advantage_per_mini_batch: true
+  schedule: fixed
+  desired_kl: 0.01
+  rnd_cfg: null
+  symmetry_cfg: null
+
+reward:
+  carry_action_scale_multiplier: 1.50
+  success_reward: 30.0
+  time_penalty: -0.002
+  limit_penalty_coef: 0.0
